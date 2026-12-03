@@ -249,6 +249,9 @@ class AssetLevelMapExporter(
                     enumTag["tileIds"]?.let { tileIds ->
                         tileIds as List<Int>
                         tileIds.forEach { tileId ->
+                            // Sanity check
+                            if (collisionTiles.containsKey(tileId)) error("Tile ID '$tileId' in tileset '$tileSetName' has more than" +
+                                " one collision shape! Only one collision shape per tile is allowed! Please correct this!\nCollision IDs: (${collisionTiles[tileId]}, $collisionTile)")
                             collisionTiles[tileId] = collisionTile
                         }
                     }
